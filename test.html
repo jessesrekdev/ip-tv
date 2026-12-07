@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<style>html,body{margin:0;background:#111}video{width:640px;height:360px;background:#000}</style>
+</head><body>
+<video id="v" muted playsinline></video>
+<script src="/hls.min.js"></script>
+<script>
+window.runTest = function(url) {
+  return new Promise((resolve) => {
+    const video = document.getElementById('v');
+    if (window.__hls) { try { window.__hls.destroy(); } catch(e){} }
+    window.__hls = null;
+    let manifest = false, frags = 0, lastErr = '', done = false, levels = 0;
+    const t = setTimeout(() => done || finish('timeout'), 18000);
+    function finish(status) {
+      if (done) return; done = true; clearTimeout(t);
+      const h = window.__hls;
+      const level = h && h.levels && h.levels[0] ? { w: h.levels[0].width, h: h.levels[0].height, br: h.levels[0].bitrate } : null;
+      try { if (h) h.destroy(); } catch(e){}
+      window.__hls = null;
+      resolve({ status, manifest, frags, lastErr: lastErr.slice(0,220), levels, level, vw: video.videoWidth, vh: video.videoHeight });
+    }
+    if (!window.Hls || !Hls.isSupported()) { lastErr = 'Hls unsupported'; return finish('unsupported'); }
+    const hls = new Hls({ enableWorker: false, lowLatencyMode: false, manifestLoadingTimeOut: 12000, levelLoadingTimeOut: 12000, fragLoadingTimeOut: 15000 });
+    window.__hls = hls;
+    hls.on(Hls.Events.MANIFEST_PARSED, (e, data) => { manifest = true; levels = data.levels.length; });
+    hls.on(Hls.Events.LEVEL_LOADED, () => {});
+    hls.on(Hls.Events.FRAG_LOADED, () => { frags++; if (frags >= 2) finish('ok'); });
+    hls.on(Hls.Events.ERROR, (e, data) => {
+      lastErr = [data.type, data.details, data.response && data.response.code, data.error && data.error.message].filter(Boolean).join(' | ');
+      if (data.fatal) finish('fatal');
+    });
+    try {
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      video.play().catch(() => {});
+    } catch (e) { lastErr = String(e); finish('throw'); }
+  });
+};
+window.runTestLong = function(url) {
+  return new Promise((resolve) => {
+    const video = document.getElementById('v');
+    if (window.__hls) { try { window.__hls.destroy(); } catch(e){} }
+    window.__hls = null;
+    let manifest = false, frags = 0, lastErr = '', done = false;
+    const t = setTimeout(() => done || finish('timeout'), 22000);
+    function finish(status) {
+      if (done) return; done = true; clearTimeout(t);
+      const h = window.__hls;
+      const levels = h && h.levels ? h.levels.map(l => ({ w: l.width, h: l.height, br: l.bitrate, vc: l.videoCodec })) : [];
+      try { if (h) h.destroy(); } catch(e){}
+      window.__hls = null;
+      resolve({ status, manifest, frags, lastErr: lastErr.slice(0,220), levels, vw: video.videoWidth, vh: video.videoHeight, rs: video.readyState });
+    }
+    if (!window.Hls || !Hls.isSupported()) { lastErr = 'Hls unsupported'; return finish('unsupported'); }
+    const hls = new Hls({ enableWorker: false, lowLatencyMode: false, manifestLoadingTimeOut: 12000, levelLoadingTimeOut: 12000, fragLoadingTimeOut: 15000 });
+    window.__hls = hls;
+    hls.on(Hls.Events.MANIFEST_PARSED, (e, data) => { manifest = true; });
+    hls.on(Hls.Events.FRAG_LOADED, () => {
+      frags++;
+      if (frags === 2) setTimeout(() => finish('ok'), 4500);
+    });
+    hls.on(Hls.Events.ERROR, (e, data) => {
+      lastErr = [data.type, data.details, data.response && data.response.code, data.error && data.error.message].filter(Boolean).join(' | ');
+      if (data.fatal) finish('fatal');
+    });
+    try {
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      video.play().catch(() => {});
+    } catch (e) { lastErr = String(e); finish('throw'); }
+  });
+};
+</script>
+</body></html>

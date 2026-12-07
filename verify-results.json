@@ -1,0 +1,632 @@
+[
+  {
+    "name": "Spark TV",
+    "url": "https://ams-2629.antmedia.cloud/LiveApp/streams/spark2026_adaptive.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 6,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 63856
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 89416
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "KRC TV",
+    "url": "https://channels.ad-ug.com/live/ch03/index.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 6,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Doxa TV",
+    "url": "https://streamfi-alphadgtl1.zettawiseroutes.com:8181/hls/stream_hd720.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Dream TV",
+    "url": "https://streamfi-dreamtv1.zettawiseroutes.com:8181/hls/stream.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 6,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 288000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 448000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1152000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 2048000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 4096000
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "BTV",
+    "url": "https://streamfi-alphadgtl1.zettawiseroutes.com:8181/hls/stream.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 5,
+    "lastErr": "networkError | fragLoadError | 404 | HTTP Error 404 Not Found",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 288000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 448000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1152000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 2048000
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 4096000
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "NTV Uganda",
+    "url": "https://ams-2629.antmedia.cloud/LiveApp/streams/abul2026_adaptive.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 7,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 640,
+        "h": 360,
+        "br": 690408,
+        "vc": "avc1.42e00a"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 1780920,
+        "vc": "avc1.42e00a"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "SABC News",
+    "url": "https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/chunklist_b250000_t64MjQwcA==.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 4,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "NickToons",
+    "url": "https://i.mjh.nz/.r/10-nicktoons.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 6,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1042180
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1577180
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 2294080
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "BBC News",
+    "url": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 4,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "NickToons 90s",
+    "url": "https://i.mjh.nz/.r/10-nicktoons-90s.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 5,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1042180
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1577180
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 2294080
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Nick Jr. Club",
+    "url": "https://i.mjh.nz/.r/10-nick-jr.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 6,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1042180
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 1577180
+      },
+      {
+        "w": 0,
+        "h": 0,
+        "br": 2294080
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "TRT World",
+    "url": "https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 4,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Arirang World",
+    "url": "http://amdlive.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b2256000_sleng.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 4,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Sky News",
+    "url": "https://dash4.antik.sk/live/test_skynews/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 4,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "WION",
+    "url": "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "CNN International",
+    "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 640,
+        "h": 360,
+        "br": 1873722,
+        "vc": "avc1.4D401E"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "br": 3633722,
+        "vc": "avc1.4D401F"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 6273696,
+        "vc": "avc1.64001F"
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "br": 8913722,
+        "vc": "avc1.640028"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "France 24 English",
+    "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 0,
+        "h": 0,
+        "br": 0
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Cinemax Hits",
+    "url": "http://23.237.104.106:8080/USA_MOREMAX/index.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 4450000,
+        "vc": "avc1.640028"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Hallmark Mystery",
+    "url": "http://41.205.93.154/HALLMARK/index.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 4,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 4560000,
+        "vc": "avc1.640028"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Disney Channel",
+    "url": "http://4.30.180.36:8420/disneychannel/index.m3u8?token=test",
+    "status": "timeout",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "mediaError | bufferStalledError | Playback stalling at @6.07727 due to low buffer ({\"len\":0.045393999999999934,\"start\":0.048667,\"end\":6.122664,\"buffered\":[{\"start\":0.048667,\"end\":6.122664}],\"bufferedIndex\":0})",
+    "levels": [
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 3610000,
+        "vc": "avc1.640028"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Boomerang",
+    "url": "http://23.237.104.106:8080/USA_BOOMERANG/index.m3u8",
+    "status": "timeout",
+    "manifest": true,
+    "frags": 1,
+    "lastErr": "networkError | fragLoadTimeOut | Timeout after 15000ms",
+    "levels": [
+      {
+        "w": 1920,
+        "h": 1080,
+        "br": 4400000,
+        "vc": "avc1.64002a"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Sony Movies",
+    "url": "https://a-cdn.klowdtv.com/live1/smc_720p/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "mediaError | bufferSeekOverHole | fragment loaded with buffer holes, seeking from 42.000399 to 42.857667",
+    "levels": [
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 3878814,
+        "vc": "avc1.4d401f"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "10 Bold",
+    "url": "https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 11,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 854,
+        "h": 480,
+        "br": 2751289,
+        "vc": "avc1.4D401F"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Drybar Comedy",
+    "url": "https://drybar-drybarcomedy-1-us.samsung.wurl.tv/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 4,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 640,
+        "h": 360,
+        "br": 921600,
+        "vc": "avc1.4d0029"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "br": 2048000,
+        "vc": "avc1.4d0029"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 3072000,
+        "vc": "avc1.4d0029"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "C31 Melbourne",
+    "url": "https://d1k6kax80wecy5.cloudfront.net/RLnAKY/index.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "",
+    "levels": [
+      {
+        "w": 426,
+        "h": 240,
+        "br": 350000
+      },
+      {
+        "w": 640,
+        "h": 360,
+        "br": 800000
+      },
+      {
+        "w": 854,
+        "h": 480,
+        "br": 1200000
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Cartoonito Asia",
+    "url": "http://cdn4.skygo.mn/live/disk1/Boomerang/HLSv3-FTA/Boomerang.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 3,
+    "lastErr": "mediaError | bufferStalledError | Playback stalling at @35.954753 due to low buffer ({\"len\":0.04524700000000337,\"start\":32.014646,\"end\":36,\"buffered\":[{\"start\":32.014646,\"end\":36}],\"bufferedIndex\":0})",
+    "levels": [
+      {
+        "w": 854,
+        "h": 480,
+        "br": 2616415,
+        "vc": "avc1.64001f"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 3782415,
+        "vc": "avc1.640028"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  },
+  {
+    "name": "Cartoon Network Asia",
+    "url": "https://cdn4.skygo.mn/live/disk1/Cartoon_Network/HLSv3-FTA/Cartoon_Network.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "mediaError | bufferStalledError | Playback stalling at @35.954773 due to low buffer ({\"len\":0.04522699999999702,\"start\":28.003979,\"end\":36,\"buffered\":[{\"start\":28.003979,\"end\":36}],\"bufferedIndex\":0})",
+    "levels": [
+      {
+        "w": 854,
+        "h": 480,
+        "br": 2616415,
+        "vc": "avc1.64001f"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "br": 3782415,
+        "vc": "avc1.640028"
+      }
+    ],
+    "vw": 0,
+    "vh": 0,
+    "rs": 0
+  }
+]

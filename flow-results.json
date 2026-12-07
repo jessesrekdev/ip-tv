@@ -1,0 +1,212 @@
+[
+ {
+  "name": "initial channel is ABC News Live",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "144 cards render",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "save starts unpressed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Uganda filter shows 16",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Uganda count shown",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "News filter shows 34",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "result count follows filter",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Sport filter shows 6",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "search for stingray returns 8",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "clear search restores 144",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "hash updates to channel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "active card marked",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "detail health goes live",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "real resolution shown",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "save toggles pressed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "saved count is 1",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "saved filter shows 1",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "removing last saved shows empty state",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "browse all restores grid",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "saved count back to 0",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "copy button writes stream URL to clipboard",
+  "pass": true,
+  "detail": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e"
+ },
+ {
+  "name": "copy shows toast",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "unmute works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "volume icon swaps",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "mute works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "sound hint returns when muted",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "retry restores same channel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "next channel advances to DW English",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "keyboard N advances",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "keyboard M unmutes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "slash focuses search",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "search music returns 6",
+  "pass": false,
+  "detail": ""
+ },
+ {
+  "name": "Escape clears search",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "fullscreen enters",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "fullscreen exits",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "offline overlay appears",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "offline retry button present",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "offline next button present",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "detail health shows offline",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "card health shows offline",
+  "pass": true,
+  "detail": "Offline"
+ },
+ {
+  "name": "offline next channel recovers playback",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no page errors during offline handling",
+  "pass": true,
+  "detail": ""
+ }
+]

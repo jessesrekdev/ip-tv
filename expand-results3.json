@@ -1,0 +1,441 @@
+[
+  {
+    "cat": "news",
+    "name": "CBC News Network (Xumo)",
+    "url": "https://amg00788-cbc-amg00788c4-xumo-us-3045.playouts.now.amagi.tv/master.m3u8",
+    "status": "fatal",
+    "manifest": false,
+    "frags": 0,
+    "lastErr": "networkError | manifestLoadError | A network error (status 0) occurred while loading manifest",
+    "levels": 0,
+    "level": null,
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "CNN Headlines",
+    "url": "https://amg01918-cnnus-amg01918c1-vizio-us-1813.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnheadlines-vizious/playlist.m3u8",
+    "status": "fatal",
+    "manifest": false,
+    "frags": 0,
+    "lastErr": "networkError | manifestLoadError | 401 | A network error (status 401) occurred while loading manifest",
+    "levels": 0,
+    "level": null,
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "CNN International",
+    "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "networkError | fragLoadError | HTTP Error 0 ",
+    "levels": 4,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 1873722
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "documentary",
+    "name": "CNN Originals",
+    "url": "https://amg01918-cnnus-amg01918c2-vizio-us-9192.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-vizious/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 6,
+    "level": {
+      "w": 426,
+      "h": 240,
+      "br": 356334
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "Sky News",
+    "url": "https://dash4.antik.sk/live/test_skynews/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 1,
+    "level": {
+      "w": 0,
+      "h": 0,
+      "br": 0
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "CityNews Toronto",
+    "url": "https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 3,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 1287212
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "Bloomberg TV",
+    "url": "https://d8975dc3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9CbG9vbWJlcmdUVlBsdXNfSExT/playlist.m3u8",
+    "status": "fatal",
+    "manifest": false,
+    "frags": 0,
+    "lastErr": "mediaError | manifestIncompatibleCodecsError | no level with compatible codecs found in manifest (one or more CODECS in variant not supported: [\"hev1.1.1.L153.90,mp4a.40.2\",\"hev1.1.1.L123.90,mp4a.40.2\",\"hev1.1.1.L120.90,",
+    "levels": 0,
+    "level": null,
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "Bloomberg TV+",
+    "url": "https://66e4bbba.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnVFZQbHVzX0hMUw/playlist.m3u8",
+    "status": "fatal",
+    "manifest": false,
+    "frags": 0,
+    "lastErr": "mediaError | manifestIncompatibleCodecsError | no level with compatible codecs found in manifest (one or more CODECS in variant not supported: [\"hev1.1.1.L153.90,mp4a.40.2\",\"hev1.1.1.L123.90,mp4a.40.2\",\"hev1.1.1.L120.90,",
+    "levels": 0,
+    "level": null,
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "CityNews Vancouver",
+    "url": "https://citynewsregional.akamaized.net/hls/live/1024054/Regional_Live_9/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 3,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 1287212
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "Sky News Extra 1",
+    "url": "https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 3,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 1291400
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "WION",
+    "url": "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 1,
+    "level": {
+      "w": 0,
+      "h": 0,
+      "br": 0
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "documentary",
+    "name": "Bloomberg Originals",
+    "url": "https://e96a7526.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0Jsb29tYmVyZ09yaWdpbmFsc19ITFM/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 5,
+    "level": {
+      "w": 384,
+      "h": 216,
+      "br": 816000
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "NDTV 24x7",
+    "url": "https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 3,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 1097800
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "CBC News Network",
+    "url": "https://d2ny9lo79ujali.cloudfront.net/CBC_News_International.m3u8",
+    "status": "timeout",
+    "manifest": true,
+    "frags": 1,
+    "lastErr": "networkError | fragLoadError | 403 | HTTP Error 403 Forbidden",
+    "levels": 5,
+    "level": {
+      "w": 426,
+      "h": 240,
+      "br": 511680
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "movies",
+    "name": "Movies!",
+    "url": "https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 1,
+    "level": {
+      "w": 720,
+      "h": 480,
+      "br": 1268483
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "i24NEWS English",
+    "url": "https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 12,
+    "level": {
+      "w": 426,
+      "h": 240,
+      "br": 579479
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "NDTV",
+    "url": "https://web-ndtv24x7-uk.akamaized.net/hls/live/2109290/ndtv24x7uk/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 4,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 1097800
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "movies",
+    "name": "FilmRise Western",
+    "url": "https://dz05z8iljgvbe.cloudfront.net/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 6,
+    "level": {
+      "w": 256,
+      "h": 144,
+      "br": 230000
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "movies",
+    "name": "FilmRise Classic TV",
+    "url": "https://d2tv4k5moji5m7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lu4pzh9l4b57p/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 6,
+    "level": {
+      "w": 256,
+      "h": 144,
+      "br": 230000
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "movies",
+    "name": "FilmRise Anime",
+    "url": "https://dvu7aia8rjlfm.cloudfront.net/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 6,
+    "level": {
+      "w": 256,
+      "h": 144,
+      "br": 230000
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "NHK World Japan",
+    "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 3,
+    "level": {
+      "w": 1280,
+      "h": 720,
+      "br": 1856404
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "CBC Toronto",
+    "url": "https://cbcrclinear-tor.akamaized.net/hls/live/2042769/geo_allow_ca/CBCRCLINEAR_TOR_15/master5.m3u8",
+    "status": "fatal",
+    "manifest": false,
+    "frags": 0,
+    "lastErr": "networkError | manifestLoadError | 403 | A network error (status 403) occurred while loading manifest",
+    "levels": 0,
+    "level": null,
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "NHK World Japan (Osaka)",
+    "url": "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 4,
+    "level": {
+      "w": 320,
+      "h": 180,
+      "br": 369547
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "GB News",
+    "url": "https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 3,
+    "level": {
+      "w": 1047,
+      "h": 576,
+      "br": 608607
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "France 24 English",
+    "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 1,
+    "level": {
+      "w": 0,
+      "h": 0,
+      "br": 0
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "CNBC Europe",
+    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cnbc_europe/live.livx/playlist.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 4,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 692000
+    },
+    "vw": 0,
+    "vh": 0
+  },
+  {
+    "cat": "news",
+    "name": "Newsy",
+    "url": "https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8",
+    "status": "ok",
+    "manifest": true,
+    "frags": 2,
+    "lastErr": "",
+    "levels": 5,
+    "level": {
+      "w": 640,
+      "h": 360,
+      "br": 1001000
+    },
+    "vw": 0,
+    "vh": 0
+  }
+]

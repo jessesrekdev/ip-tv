@@ -1,0 +1,223 @@
+[
+ {
+  "cat": "news",
+  "name": "Arirang UN",
+  "url": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 4,
+  "level": {
+   "w": 640,
+   "h": 360,
+   "br": 656000
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "news",
+  "name": "CBS News New York",
+  "url": "https://cbsn-ny.cbsnstream.cbsnews.com/out/v1/ec3897d58a9b45129a77d67aa247d136/master.m3u8",
+  "status": "fatal",
+  "manifest": true,
+  "frags": 0,
+  "lastErr": "networkError | levelLoadError | 404 | A network error (status 404) occurred while loading level: 1 id: 0",
+  "levels": 6,
+  "level": {
+   "w": 320,
+   "h": 180,
+   "br": 344183
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "movies",
+  "name": "MovieSphere UK",
+  "url": "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 4,
+  "level": {
+   "w": 640,
+   "h": 360,
+   "br": 1057680
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "documentary",
+  "name": "CGTN Documentary",
+  "url": "https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 4,
+  "level": {
+   "w": 640,
+   "h": 360,
+   "br": 1249600
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "movies",
+  "name": "MyTime Movie Network UK",
+  "url": "https://appletree-mytimeuk-rakuten.amagi.tv/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 4,
+  "level": {
+   "w": 640,
+   "h": 360,
+   "br": 1057680
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "sports",
+  "name": "FIFA+ Women",
+  "url": "https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 3,
+  "level": {
+   "w": 640,
+   "h": 360,
+   "br": 1222701
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "movies",
+  "name": "Colors Cineplex",
+  "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 2,
+  "level": {
+   "w": 512,
+   "h": 288,
+   "br": 696000
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "travel",
+  "name": "Pocono Television Network",
+  "url": "https://dfoiz3dv1euv7.cloudfront.net/ptnlive-s3/live1.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 1,
+  "level": {
+   "w": 1920,
+   "h": 1080,
+   "br": 5929880
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "documentary",
+  "name": "Law & Crime",
+  "url": "https://a-cdn.klowdtv.com/live3/law_720p/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 1,
+  "level": {
+   "w": 1280,
+   "h": 720,
+   "br": 2789280
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "kids",
+  "name": "Akili Kids!",
+  "url": "https://m6.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 1,
+  "level": {
+   "w": 1280,
+   "h": 720,
+   "br": 2728000
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "travel",
+  "name": "Schladming-Dachstein TV",
+  "url": "https://m317.video-stream-hosting.de/gzSoftware-live/_definst_/smil:livestream.smil/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 3,
+  "level": {
+   "w": 640,
+   "h": 360,
+   "br": 700000
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "travel",
+  "name": "MyDestination.TV",
+  "url": "https://a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 1,
+  "level": {
+   "w": 1280,
+   "h": 720,
+   "br": 3895077
+  },
+  "vw": 0,
+  "vh": 0
+ },
+ {
+  "cat": "sports",
+  "name": "FIFA+ United States",
+  "url": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8",
+  "status": "ok",
+  "manifest": true,
+  "frags": 2,
+  "lastErr": "",
+  "levels": 3,
+  "level": {
+   "w": 640,
+   "h": 360,
+   "br": 1222701
+  },
+  "vw": 0,
+  "vh": 0
+ }
+]
