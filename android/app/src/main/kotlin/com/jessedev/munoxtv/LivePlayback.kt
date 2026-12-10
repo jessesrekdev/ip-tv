@@ -326,11 +326,7 @@ internal fun LiveScreen(
                     val notice = if (seekNotice > 0) "+${seekNotice}s" else "${seekNotice}s"
                     PlayerBadge(notice, Modifier.align(Alignment.Center).offset(y = if (fullscreen) (-72).dp else (-39).dp))
                 }
-                AnimatedVisibility(
-                    visible = showControls && !holding,
-                    enter = fadeIn(), exit = fadeOut(),
-                    modifier = Modifier.matchParentSize()
-                ) {
+                PlayerOverlay(showControls && !holding, Modifier.matchParentSize()) {
                     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.50f))) {
                         Row(
                             Modifier.align(Alignment.TopCenter).fillMaxWidth()
@@ -386,14 +382,16 @@ internal fun LiveScreen(
                             if (timeline.seekable) Control(Icons.Rounded.Replay10, "Rewind 10 seconds", { jump(-10) }, size = if (fullscreen) 54.dp else 44.dp)
                             val toggle = if (playback.readyToPlay) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
                             val label = if (playback.readyToPlay) "Pause" else "Play"
-                            if (playback.buffering) {
-                                Box(Modifier.size(if (fullscreen) 76.dp else 52.dp).background(yellow, CircleShape), contentAlignment = Alignment.Center) {
-                                    CircularProgressIndicator(Modifier.size(30.dp), color = Color.Black, strokeWidth = 3.dp)
-                                }
-                            } else Control(toggle, label, {
+                            val togglePlayback = {
                                 if (playback.readyToPlay) engine.pause() else engine.play()
                                 showOverlay()
-                            }, selected = true, size = if (fullscreen) 76.dp else 52.dp, iconSize = if (fullscreen) 46.dp else 34.dp)
+                            }
+                            val buttonSize = if (fullscreen) 76.dp else 52.dp
+                            if (playback.buffering) {
+                                IconButton(onClick = togglePlayback, modifier = Modifier.size(buttonSize).background(yellow, CircleShape)) {
+                                    CircularProgressIndicator(Modifier.size(30.dp), color = Color.Black, strokeWidth = 3.dp)
+                                }
+                            } else Control(toggle, label, togglePlayback, selected = true, size = buttonSize, iconSize = if (fullscreen) 46.dp else 34.dp)
                             if (timeline.seekable) Control(Icons.Rounded.Forward10, "Forward 10 seconds", { jump(10) }, size = if (fullscreen) 54.dp else 44.dp)
                         }
                         Row(
@@ -464,6 +462,11 @@ internal fun LiveScreen(
             confirmButton = { TextButton(onClick = { channelMenu = false }) { Text("Close") } }
         )
     }
+}
+
+@Composable
+private fun PlayerOverlay(visible: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+    AnimatedVisibility(visible, modifier, enter = fadeIn(), exit = fadeOut()) { content() }
 }
 
 @Composable
