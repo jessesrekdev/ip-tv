@@ -245,7 +245,7 @@ internal fun LiveScreen(
                             Modifier.align(Alignment.TopCenter).fillMaxWidth()
                                 .windowInsetsPadding(if (fullscreen) WindowInsets.displayCutout else WindowInsets(0, 0, 0, 0))
                                 .padding(horizontal = if (fullscreen) 16.dp else 6.dp, vertical = 5.dp),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             if (fullscreen) {
