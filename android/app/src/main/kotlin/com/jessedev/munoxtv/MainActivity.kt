@@ -162,17 +162,18 @@ class MainActivity : ComponentActivity() {
                             Text("MUNO", fontFamily = logoFont, fontSize = 24.sp, color = Color.White)
                             Text(" X TV", fontFamily = logoFont, fontSize = 24.sp, color = yellow)
                         }
-                        IconButton(onClick = { tab = Tab.Search.name }) { Icon(Icons.Outlined.Search, "Search") }
+                        if (tab == Tab.Home.name) IconButton(onClick = { tab = Tab.Search.name }) { Icon(Icons.Outlined.Search, "Search") }
+                        else Spacer(Modifier.width(48.dp))
                     }
                 }
             },
             bottomBar = {
-                if (settingsPage.isEmpty() && category.isEmpty()) {
+                if (settingsPage.isEmpty() && category.isEmpty() && tab != Tab.Search.name) {
                     NavigationBar(containerColor = ink) {
-                        Tab.entries.forEachIndexed { index, item ->
+                        Tab.entries.filterNot { it == Tab.Search }.forEach { item ->
                             NavigationBarItem(
                                 selected = tab == item.name, onClick = { tab = item.name },
-                                icon = { Icon(tabIcons[index], null) }, label = { Text(item.name) },
+                                icon = { Icon(tabIcons[item.ordinal], null) }, label = { Text(item.name) },
                                 colors = NavigationBarItemDefaults.colors(selectedIconColor = yellow, selectedTextColor = yellow, indicatorColor = panel)
                             )
                         }
@@ -188,7 +189,7 @@ class MainActivity : ComponentActivity() {
                     else -> Crossfade(tab, label = "Navigation") { active ->
                         when (Tab.valueOf(active)) {
                             Tab.Home -> HomePage(channels, categories, favorites, history.mapNotNull { id -> channels.firstOrNull { it.id == id } }, ::open, ::star, { category = it }, { filter = ""; tab = Tab.Channels.name }, { tab = Tab.Settings.name; settingsPage = "History" })
-                            Tab.Channels -> DirectoryPage(channels, categories, filter, { filter = it }, ::open)
+                            Tab.Channels -> DirectoryPage(channels, categories, filter, { filter = it }, favorites, ::star, ::open)
                             Tab.Search -> SearchPage(channels, query, { query = it }, recent, { term ->
                                 recent = recent - term
                                 preferences.edit().putString("queries", recent.joinToString("\n")).apply()
@@ -379,17 +380,62 @@ private fun HomeChannelRow(channels: List<Channel>, favorites: Set<String>, onOp
 }
 
 @Composable
-private fun DirectoryPage(channels: List<Channel>, categories: List<String>, filter: String, onFilter: (String) -> Unit, onOpen: (Channel) -> Unit) {
-    Column(Modifier.padding(horizontal = 16.dp)) {
-        Text("Channels", style = MaterialTheme.typography.headlineSmall)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(listOf("") + categories) {
-                FilterChip(selected = filter == it, onClick = { onFilter(it) }, label = { Text(if (it.isEmpty()) "All" else categoryName(it)) })
+private fun DirectoryPage(channels: List<Channel>, categories: List<String>, filter: String, onFilter: (String) -> Unit, favorites: Set<String>, onStar: (Channel) -> Unit, onOpen: (Channel) -> Unit) {
+    var search by rememberSaveable { mutableStateOf("") }
+    val ordered = remember(channels) { channels.sortedBy { if (it.category == "uganda") 0 else 1 } }
+    val results = remember(ordered, filter, search) {
+        ordered.filter { (filter.isEmpty() || it.category == filter || (filter == "international" && it.category != "uganda")) && it.name.contains(search.trim(), ignoreCase = true) }
+    }
+    val filters = (listOf("", "uganda", "sports", "movies", "kids", "international") + categories).distinct()
+    Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Brush.horizontalGradient(listOf(ink, Color(0xFF29220A)))).padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("All Channels", fontSize = 25.sp, fontWeight = FontWeight.Black)
+                Text("Browse and watch live TV channels", color = muted, fontSize = 13.sp)
+            }
+            Icon(Icons.Default.LiveTv, null, tint = yellow, modifier = Modifier.size(64.dp))
+        }
+        LazyRow(Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(filters) { item ->
+                val shape = RoundedCornerShape(12.dp)
+                val active = filter == item
+                Row(Modifier.clip(shape).background(if (active) yellow else panel).border(1.dp, if (active) yellow else Color.White.copy(alpha = .16f), shape).clickable { onFilter(item) }.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val symbol = when (item) {
+                        "uganda" -> Icons.Default.Flag
+                        "sports" -> Icons.Default.SportsSoccer
+                        "movies" -> Icons.Default.Movie
+                        "kids" -> Icons.Default.ChildCare
+                        "international" -> Icons.Default.Public
+                        else -> Icons.Default.LiveTv
+                    }
+                    if (item.isNotEmpty()) Icon(symbol, null, tint = if (active) Color.Black else Color.White, modifier = Modifier.size(18.dp))
+                    Text(if (item.isEmpty()) "All" else categoryName(item), color = if (active) Color.Black else Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                }
             }
         }
-        key(filter) {
-            LazyVerticalGrid(GridCells.Adaptive(144.dp), contentPadding = PaddingValues(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(channels.filter { filter.isEmpty() || it.category == filter }, key = Channel::id) { Tile(it, onOpen = onOpen) }
+        OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth().padding(bottom = 12.dp), singleLine = true, shape = RoundedCornerShape(28.dp),
+            placeholder = { Text("Search channels…", color = muted) },
+            leadingIcon = { Icon(Icons.Default.Search, null) },
+            trailingIcon = { if (search.isNotEmpty()) IconButton(onClick = { search = "" }) { Icon(Icons.Default.Close, "Clear search") } },
+            colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = panel, focusedContainerColor = panel, unfocusedBorderColor = Color.White.copy(alpha = .2f)))
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (results.isEmpty()) item { Text("No channels found", color = muted, modifier = Modifier.padding(16.dp)) }
+            items(results, key = Channel::id) { channel ->
+                val shape = RoundedCornerShape(12.dp)
+                Row(Modifier.fillMaxWidth().clip(shape).background(panel).border(1.dp, Color.White.copy(alpha = .13f), shape).clickable { onOpen(channel) }.padding(8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ChannelLogo(channel, Modifier.size(84.dp, 62.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(channel.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(categoryName(channel.category), color = muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(channel.subtitle, color = muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    IconButton(onClick = { onOpen(channel) }, modifier = Modifier.size(40.dp)) {
+                        Icon(Icons.Default.PlayCircleOutline, "Watch live", tint = yellow, modifier = Modifier.size(32.dp))
+                    }
+                    IconButton(onClick = { onStar(channel) }, modifier = Modifier.size(40.dp)) {
+                        Icon(if (channel.id in favorites) Icons.Filled.Star else Icons.Outlined.StarBorder, if (channel.id in favorites) "Remove favorite" else "Add favorite", tint = if (channel.id in favorites) yellow else Color.White)
+                    }
+                }
             }
         }
     }
