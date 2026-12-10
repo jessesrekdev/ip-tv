@@ -1,8 +1,18 @@
-plugins { id 'com.android.application' version '8.7.3' }
+plugins {
+    id 'com.android.application' version '8.7.3'
+    id 'org.jetbrains.kotlin.android' version '2.0.21'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.0.21'
+}
 
 android {
     namespace 'com.jessedev.munoxtv'
     compileSdk 35
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
     defaultConfig {
         applicationId 'com.jessedev.munoxtv'
         minSdk 23
@@ -17,8 +27,15 @@ def catalogue = tasks.register('copyCatalogue', Copy) {
     into layout.buildDirectory.dir('generated/catalogue')
 }
 android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/catalogue'))
-tasks.named('preBuild').configure { dependsOn catalogue }
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn catalogue }
 dependencies {
+    implementation platform('androidx.compose:compose-bom:2024.12.01')
+    implementation 'androidx.activity:activity-compose:1.10.0'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'io.coil-kt:coil-compose:2.7.0'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.5.1'
     implementation 'androidx.media3:media3-exoplayer:1.5.1'
     implementation 'androidx.media3:media3-exoplayer-hls:1.5.1'
     implementation 'androidx.media3:media3-ui:1.5.1'
