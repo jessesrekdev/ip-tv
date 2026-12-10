@@ -471,32 +471,116 @@ private fun SearchPage(channels: List<Channel>, query: String, onQuery: (String)
 
 @Composable
 private fun SettingsPage(autoplay: Boolean, keepOn: Boolean, onAutoplay: (Boolean) -> Unit, onKeepOn: (Boolean) -> Unit, onFavorites: () -> Unit, onHistory: () -> Unit) {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Your library", style = MaterialTheme.typography.titleLarge)
-        Row(Modifier.fillMaxWidth().clickable(onClick = onFavorites).padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.StarBorder, null, tint = yellow)
-            Text("Favorites", Modifier.weight(1f).padding(start = 12.dp))
-            Icon(Icons.Default.ChevronRight, null)
+    var about by rememberSaveable { mutableStateOf(false) }
+    var player by rememberSaveable { mutableStateOf(false) }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Brush.horizontalGradient(listOf(ink, Color(0xFF302408)))).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Settings", fontSize = 26.sp, fontWeight = FontWeight.Black)
+                    Text("Manage your app, playback and preferences", color = muted, fontSize = 13.sp)
+                }
+                Icon(Icons.Default.Settings, null, tint = yellow, modifier = Modifier.size(64.dp))
+            }
         }
-        Row(Modifier.fillMaxWidth().clickable(onClick = onHistory).padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.History, null, tint = yellow)
-            Text("History", Modifier.weight(1f).padding(start = 12.dp))
-            Icon(Icons.Default.ChevronRight, null)
+        item {
+            val shape = RoundedCornerShape(16.dp)
+            Row(Modifier.fillMaxWidth().clip(shape).background(Brush.horizontalGradient(listOf(Color(0xFF291039), Color(0xFF18101F), Color(0xFF351044)))).border(1.dp, Color(0xFF56316A), shape).clickable { about = true }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.drawable.brand), "Muno X TV", Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)))
+                Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                    Text("Muno X TV", fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                    Text("Luxury Streaming", color = muted, fontSize = 13.sp)
+                }
+                Icon(Icons.Default.ChevronRight, "About")
+            }
         }
-        HorizontalDivider()
-        Text("Playback", style = MaterialTheme.typography.titleLarge)
-        Setting("Auto-play on open", autoplay, onAutoplay)
-        Setting("Keep screen on during playback", keepOn, onKeepOn)
-        HorizontalDivider()
-        Text("About", style = MaterialTheme.typography.titleLarge)
-        Text("Muno X TV · Version 1.1", color = muted)
+        item {
+            Text("Account & Activity", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ActivityCard("Favorites", "Your saved channels", Icons.Outlined.StarBorder, Modifier.weight(1f), onFavorites)
+                ActivityCard("Watch History", "Recently opened", Icons.Default.History, Modifier.weight(1f), onHistory)
+            }
+        }
+        item {
+            Text("Playback", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
+            SettingsGroup {
+                SettingsLink(Icons.Default.PlayArrow, "Video Player", "Player controls and preferences") { player = true }
+                HorizontalDivider(color = Color.White.copy(alpha = .08f))
+                SettingsLink(Icons.Default.Speed, "Default Quality", "Auto (adaptive to stream)") { player = true }
+                HorizontalDivider(color = Color.White.copy(alpha = .08f))
+                SettingsToggle(Icons.Default.PlayArrow, "Auto Play", "Start playback when opening a channel", autoplay, onAutoplay)
+                HorizontalDivider(color = Color.White.copy(alpha = .08f))
+                SettingsToggle(Icons.Default.LiveTv, "Keep Screen On", "Prevent sleep during playback", keepOn, onKeepOn)
+            }
+        }
+        item {
+            Text("App Settings", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
+            SettingsGroup {
+                Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Palette, null, tint = Color.White)
+                    Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                        Text("Appearance", fontWeight = FontWeight.SemiBold)
+                        Text("Muno X TV theme", color = muted, fontSize = 12.sp)
+                    }
+                    Text("Dark", color = muted)
+                }
+            }
+        }
+        item {
+            Text("About", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
+            SettingsGroup { SettingsLink(Icons.Default.Info, "About Muno X TV", "Version 1.1") { about = true } }
+        }
+    }
+    if (about) AlertDialog(onDismissRequest = { about = false }, title = { Text("Muno X TV") }, text = { Text("Luxury Streaming\nVersion 1.1\nWatch live TV channels.") }, confirmButton = { TextButton(onClick = { about = false }) { Text("Close") } })
+    if (player) AlertDialog(onDismissRequest = { player = false }, title = { Text("Video Player") }, text = {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Quality: automatic, based on the available stream.")
+            Text("Change screen fit, rotation and volume inside the player. Rewind and speed controls are available on seekable streams.", color = muted)
+            SettingsToggle(Icons.Default.PlayArrow, "Auto Play", "On channel open", autoplay, onAutoplay)
+            SettingsToggle(Icons.Default.LiveTv, "Keep Screen On", "During playback", keepOn, onKeepOn)
+        }
+    }, confirmButton = { TextButton(onClick = { player = false }) { Text("Done") } })
+}
+
+@Composable
+private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Column(Modifier.fillMaxWidth().clip(shape).background(panel).border(1.dp, Color.White.copy(alpha = .13f), shape), content = content)
+}
+
+@Composable
+private fun ActivityCard(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, action: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Row(modifier.height(84.dp).clip(shape).background(panel).border(1.dp, Color.White.copy(alpha = .13f), shape).clickable(onClick = action).padding(9.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF40145C)), contentAlignment = Alignment.Center) { Icon(icon, null, tint = Color.White) }
+        Column(Modifier.weight(1f).padding(start = 8.dp)) {
+            Text(title, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 2)
+            Text(subtitle, color = muted, fontSize = 11.sp, maxLines = 2)
+        }
+        Icon(Icons.Default.ChevronRight, null, modifier = Modifier.size(16.dp))
     }
 }
 
 @Composable
-private fun Setting(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f))
-        Switch(checked, onChange)
+private fun SettingsLink(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String, action: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = action).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, tint = Color.White)
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Text(title, fontWeight = FontWeight.SemiBold)
+            Text(subtitle, color = muted, fontSize = 12.sp)
+        }
+        Icon(Icons.Default.ChevronRight, null)
+    }
+}
+
+@Composable
+private fun SettingsToggle(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, tint = Color.White)
+        Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+            Text(title, fontWeight = FontWeight.SemiBold)
+            Text(subtitle, color = muted, fontSize = 12.sp)
+        }
+        Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = yellow, checkedThumbColor = Color.White))
     }
 }
