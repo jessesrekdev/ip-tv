@@ -318,7 +318,7 @@ internal fun LiveScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ChannelLogo(channel, Modifier.size(68.dp, 50.dp))
                         Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                            Text(channel.name, style = MaterialTheme.typography.titleLarge)
+                            Text(channel.name, color = Color.White, style = MaterialTheme.typography.titleLarge)
                             Text(channel.subtitle, color = muted)
                         }
                         IconButton(onClick = onFavorite) {
