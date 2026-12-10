@@ -339,7 +339,7 @@ private fun SettingsPage(autoplay: Boolean, keepOn: Boolean, onAutoplay: (Boolea
         Setting("Keep screen on during playback", keepOn, onKeepOn)
         HorizontalDivider()
         Text("About", style = MaterialTheme.typography.titleLarge)
-        Text("Muno X TV · Version 1.0", color = muted)
+        Text("Muno X TV · Version 1.1", color = muted)
     }
 }
 
