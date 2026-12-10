@@ -106,6 +106,7 @@ class MainActivity : ComponentActivity() {
         var settingsPage by rememberSaveable { mutableStateOf("") }
         var history by remember { mutableStateOf(preferences.getString("history", "").orEmpty().lines().filter(String::isNotBlank)) }
         var selected by rememberSaveable { mutableStateOf<String?>(null) }
+        var minimized by rememberSaveable { mutableStateOf(false) }
         var fullscreen by rememberSaveable { mutableStateOf(false) }
         var query by rememberSaveable { mutableStateOf("") }
         var recent by remember { mutableStateOf(preferences.getString("queries", "").orEmpty().lines().filter(String::isNotBlank)) }
@@ -113,6 +114,16 @@ class MainActivity : ComponentActivity() {
         var autoplay by remember { mutableStateOf(preferences.getBoolean("autoplay", true)) }
         var keepOn by remember { mutableStateOf(preferences.getBoolean("keepOn", true)) }
         val channel = channels.firstOrNull { it.id == selected }
+        val sharedPlayback = remember { LivePlayback(this@MainActivity) }
+        DisposableEffect(sharedPlayback) {
+            playback = sharedPlayback
+            onDispose { playback = null; sharedPlayback.release() }
+        }
+        LaunchedEffect(channel?.id) {
+            if (channel != null) sharedPlayback.open(channel, autoplay)
+            else { sharedPlayback.engine.stop(); sharedPlayback.engine.clearMediaItems() }
+        }
+        fun closeMini() { selected = null; minimized = false; fullscreen = false }
         fun open(item: Channel) {
             val term = query.trim()
             if (tab == Tab.Search.name && category.isEmpty() && term.isNotEmpty() && selected == null) {
@@ -122,6 +133,7 @@ class MainActivity : ComponentActivity() {
             history = (listOf(item.id) + history.filterNot { it == item.id }).take(100)
             preferences.edit().putString("history", history.joinToString("\n")).apply()
             selected = item.id
+            minimized = false
         }
         fun star(item: Channel) {
             favorites = if (item.id in favorites) favorites - item.id else favorites + item.id
@@ -130,17 +142,17 @@ class MainActivity : ComponentActivity() {
         fun back() {
             when {
                 fullscreen -> fullscreen = false
-                selected != null -> selected = null
+                selected != null && !minimized -> minimized = true
                 settingsPage.isNotEmpty() -> settingsPage = ""
                 category.isNotEmpty() -> category = ""
                 else -> tab = Tab.Home.name
             }
         }
-        BackHandler(fullscreen || selected != null || settingsPage.isNotEmpty() || category.isNotEmpty() || tab != Tab.Home.name) { back() }
-        if (channel != null) {
+        BackHandler(fullscreen || (selected != null && !minimized) || settingsPage.isNotEmpty() || category.isNotEmpty() || tab != Tab.Home.name) { back() }
+        if (channel != null && !minimized) {
             LiveScreen(
                 channel, channels.filter { it.category == channel.category }, channel.id in favorites,
-                fullscreen, autoplay, keepOn, { playback = it }, { fullscreen = it },
+                fullscreen, sharedPlayback, keepOn, { fullscreen = it },
                 { star(channel) }, ::open, ::back
             )
             return
@@ -168,6 +180,8 @@ class MainActivity : ComponentActivity() {
                 }
             },
             bottomBar = {
+                Column {
+                if (channel != null && minimized) TvMiniPlayer(channel, sharedPlayback, { minimized = false }, ::closeMini)
                 if (settingsPage.isEmpty() && category.isEmpty() && tab != Tab.Search.name) {
                     NavigationBar(containerColor = ink) {
                         Tab.entries.filterNot { it == Tab.Search }.forEach { item ->
@@ -178,6 +192,7 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
+                }
                 }
             }
         ) { padding ->
@@ -224,7 +239,7 @@ internal fun ChannelRow(channel: Channel, onOpen: (Channel) -> Unit, onStar: ((C
     ) {
         ChannelLogo(channel, Modifier.size(74.dp, 48.dp))
         Column(Modifier.weight(1f)) {
-            Text(channel.name, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(channel.name, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(channel.subtitle, style = MaterialTheme.typography.bodySmall, color = muted)
         }
         if (onStar != null) IconButton(onClick = { onStar(channel) }) { Icon(Icons.Filled.Star, "Remove favorite", tint = yellow) }
@@ -288,7 +303,6 @@ private fun HomePage(channels: List<Channel>, categories: List<String>, favorite
                         else AsyncImage(feature.logo, null, Modifier.align(Alignment.CenterEnd).fillMaxWidth(.52f).height(110.dp).padding(12.dp), contentScale = ContentScale.Fit)
                         Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(Color.Black.copy(alpha = .95f), Color.Black.copy(alpha = .65f), Color.Transparent))))
                         Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.65f).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("● LIVE", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFFE50914)).padding(horizontal = 6.dp, vertical = 3.dp))
                             Text(feature.name, fontSize = 22.sp, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(feature.subtitle, color = muted, style = MaterialTheme.typography.bodySmall, maxLines = 1)
                             Button(onClick = { onOpen(feature) }, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
@@ -535,7 +549,7 @@ private fun SettingsPage(autoplay: Boolean, keepOn: Boolean, onAutoplay: (Boolea
     if (player) AlertDialog(onDismissRequest = { player = false }, title = { Text("Video Player") }, text = {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Quality: automatic, based on the available stream.")
-            Text("Change screen fit, rotation and volume inside the player. Rewind and speed controls are available on seekable streams.", color = muted)
+            Text("Change screen fit, rotation and volume inside the player. Live playback uses simplified controls.", color = muted)
             SettingsToggle(Icons.Default.PlayArrow, "Auto Play", "On channel open", autoplay, onAutoplay)
             SettingsToggle(Icons.Default.LiveTv, "Keep Screen On", "During playback", keepOn, onKeepOn)
         }
