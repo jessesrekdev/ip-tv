@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import coil.compose.AsyncImage
 import org.json.JSONArray
-import kotlinx.coroutines.delay
 
 internal val ink = Color(0xFF0D0D10)
 internal val panel = Color(0xFF202024)
@@ -57,10 +56,9 @@ private val tabIcons = listOf(Icons.Outlined.Home, Icons.Outlined.LiveTv, Icons.
 
 class MainActivity : ComponentActivity() {
     private var playback: LivePlayback? = null
-    private var showingSplash = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen().setKeepOnScreenCondition { showingSplash }
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val source = assets.open("final-channels.json").bufferedReader().use { it.readText() }
@@ -74,7 +72,9 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = yellow, onPrimary = Color.Black, background = ink, surface = panel, onSurface = Color.White)) {
-                Television(channels)
+                var showSplash by rememberSaveable { mutableStateOf(true) }
+                if (showSplash) MunoXTvSplashScreen(onFinish = { showSplash = false })
+                else Television(channels)
             }
         }
     }
@@ -105,7 +105,6 @@ class MainActivity : ComponentActivity() {
         var autoplay by remember { mutableStateOf(preferences.getBoolean("autoplay", true)) }
         var keepOn by remember { mutableStateOf(preferences.getBoolean("keepOn", true)) }
         val channel = channels.firstOrNull { it.id == selected }
-        LaunchedEffect(Unit) { delay(500); showingSplash = false }
         fun open(item: Channel) {
             val term = query.trim()
             if (tab == Tab.Search.name && category.isEmpty() && term.isNotEmpty() && selected == null) {
