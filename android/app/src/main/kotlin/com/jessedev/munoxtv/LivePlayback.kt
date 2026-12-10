@@ -157,87 +157,31 @@ internal fun LiveScreen(
     categoryChannels: List<Channel>,
     favorite: Boolean,
     fullscreen: Boolean,
-    autoplay: Boolean,
+    playback: LivePlayback,
     keepOn: Boolean,
-    onPlayback: (LivePlayback?) -> Unit,
     onFullscreen: (Boolean) -> Unit,
     onFavorite: () -> Unit,
     onOpen: (Channel) -> Unit,
     onBack: () -> Unit
 ) {
     val activity = LocalContext.current as Activity
-    val playback = remember(activity) { LivePlayback(activity) }
     val engine = playback.engine
     var scale by remember { mutableStateOf(VideoScale.Fit) }
-    var speed by remember { mutableFloatStateOf(1f) }
     var landscape by remember { mutableStateOf(true) }
     var showControls by remember { mutableStateOf(true) }
     var interaction by remember { mutableIntStateOf(0) }
     var channelMenu by remember { mutableStateOf(false) }
-    var speedMenu by remember { mutableStateOf(false) }
-    var holding by remember { mutableStateOf(false) }
-    var scrubbing by remember { mutableStateOf(false) }
     var scaleNotice by remember { mutableStateOf<String?>(null) }
-    var seekNotice by remember { mutableIntStateOf(0) }
-    var seekRevision by remember { mutableIntStateOf(0) }
     var scaleRevision by remember { mutableIntStateOf(0) }
-    var timeline by remember(channel.id) { mutableStateOf(Timeline()) }
-
-    fun showOverlay() {
-        showControls = true
-        interaction++
-    }
-    fun jump(seconds: Int) {
-        if (!engine.isCurrentMediaItemSeekable || !timeline.seekable) return
-        engine.seekTo((engine.currentPosition + seconds * 1_000L).coerceIn(0L, timeline.duration))
-        seekNotice = if (seekNotice * seconds > 0) seekNotice + seconds else seconds
-        seekRevision++
-        showOverlay()
-    }
-    fun retry() {
-        showOverlay()
-        playback.open(channel, true)
-    }
-
-    DisposableEffect(playback) {
-        onPlayback(playback)
-        onDispose {
-            onPlayback(null)
-            playback.release()
-        }
-    }
+    fun showOverlay() { showControls = true; interaction++ }
+    fun retry() { showOverlay(); playback.open(channel, true) }
     DisposableEffect(keepOn, fullscreen) {
         if (keepOn || fullscreen) activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         onDispose { activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
     }
-    LaunchedEffect(channel.id) {
-        showOverlay()
-        seekNotice = 0
-        speed = 1f
-        engine.setPlaybackSpeed(speed)
-        playback.open(channel, autoplay)
-        val mediaWindow = androidx.media3.common.Timeline.Window()
-        while (true) {
-            val duration = engine.duration
-            val window = engine.currentTimeline
-            timeline = if (engine.isCurrentMediaItemSeekable && duration > 0 && !window.isEmpty) {
-                val defaultPosition = window.getWindow(engine.currentMediaItemIndex, mediaWindow).defaultPositionMs
-                Timeline(engine.currentPosition, engine.bufferedPosition, duration, defaultPosition.takeIf { it >= 0 } ?: duration)
-            } else Timeline()
-            delay(250)
-        }
-    }
-    LaunchedEffect(showControls, playback.playing, speedMenu, channelMenu, holding, scrubbing, interaction) {
-        if (showControls && playback.playing && !speedMenu && !channelMenu && !holding && !scrubbing) {
-            delay(3_000)
-            showControls = false
-        }
-    }
-    LaunchedEffect(seekRevision) {
-        if (seekRevision > 0) {
-            delay(1_200)
-            seekNotice = 0
-        }
+    LaunchedEffect(channel.id) { showOverlay() }
+    LaunchedEffect(showControls, playback.playing, channelMenu, interaction) {
+        if (showControls && playback.playing && !channelMenu) { delay(3000); showControls = false }
     }
     LaunchedEffect(scaleRevision) {
         if (scaleRevision > 0) {
@@ -267,8 +211,8 @@ internal fun LiveScreen(
     Column(Modifier.fillMaxSize().background(ink).then(if (fullscreen) Modifier else Modifier.safeDrawingPadding())) {
         if (!fullscreen) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, "Back") }
-                Text(channel.name, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, "Back", tint = Color.White) }
+                Text(channel.name, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Box(if (fullscreen) Modifier.fillMaxSize().background(Color.Black) else Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black)) {
@@ -285,48 +229,17 @@ internal fun LiveScreen(
                     Modifier.align(Alignment.Center).background(Color.Black).padding(8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text("Stream unavailable", style = MaterialTheme.typography.titleMedium)
+                    Text("Stream unavailable", color = Color.White, style = MaterialTheme.typography.titleMedium)
                     Button(onClick = ::retry) { Text("Retry") }
                     TextButton(onClick = { channelMenu = true }) { Text("Choose another channel") }
                 }
             } else {
                 val latestControls by rememberUpdatedState(showControls)
-                val latestSpeed by rememberUpdatedState(speed)
-                val latestSeekable by rememberUpdatedState(timeline.seekable)
-                Box(
-                    Modifier.matchParentSize().pointerInput(playback, channel.id) {
-                        detectTapGestures(
-                            onTap = { if (latestControls) showControls = false else showOverlay() },
-                            onDoubleTap = { point ->
-                                if (latestSeekable) jump(if (point.x < size.width / 2f) -10 else 10)
-                                else showOverlay()
-                            },
-                            onLongPress = {},
-                            onPress = {
-                                val released = kotlinx.coroutines.withTimeoutOrNull(250) { tryAwaitRelease() }
-                                if (released == null && !latestControls && latestSeekable && playback.playing) {
-                                    holding = true
-                                    engine.setPlaybackSpeed(2f)
-                                    try {
-                                        tryAwaitRelease()
-                                    } finally {
-                                        engine.setPlaybackSpeed(latestSpeed)
-                                        holding = false
-                                    }
-                                }
-                            }
-                        )
-                    }
-                )
-                if (holding) PlayerBadge("2X Speed", Modifier.align(Alignment.TopCenter).padding(top = 20.dp))
-                if (!holding && scaleNotice != null) {
-                    PlayerBadge(scaleNotice.orEmpty(), Modifier.align(Alignment.TopCenter).padding(top = 62.dp))
-                }
-                if (!holding && seekNotice != 0) {
-                    val notice = if (seekNotice > 0) "+${seekNotice}s" else "${seekNotice}s"
-                    PlayerBadge(notice, Modifier.align(Alignment.Center).offset(y = if (fullscreen) (-72).dp else (-39).dp))
-                }
-                PlayerOverlay(showControls && !holding, Modifier.matchParentSize()) {
+                Box(Modifier.matchParentSize().pointerInput(playback, channel.id) {
+                    detectTapGestures(onTap = { if (latestControls) showControls = false else showOverlay() })
+                })
+                if (scaleNotice != null) PlayerBadge(scaleNotice.orEmpty(), Modifier.align(Alignment.TopCenter).padding(top = 62.dp))
+                PlayerOverlay(showControls, Modifier.matchParentSize()) {
                     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.50f))) {
                         Row(
                             Modifier.align(Alignment.TopCenter).fillMaxWidth()
@@ -337,7 +250,7 @@ internal fun LiveScreen(
                         ) {
                             if (fullscreen) {
                                 Control(Icons.Rounded.ArrowBack, "Exit fullscreen", onBack)
-                                Text(channel.name, Modifier.weight(1f).padding(start = 4.dp), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(channel.name, Modifier.weight(1f).padding(start = 4.dp), color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             } else Spacer(Modifier.weight(1f))
                             Control(scale.icon, "Screen fit: ${scale.label}", {
                                 scale = scale.next()
@@ -355,31 +268,13 @@ internal fun LiveScreen(
                                 )
                                 showOverlay()
                             })
-                            if (timeline.seekable) {
-                                Box {
-                                    Control(Icons.Rounded.Speed, "Playback speed", { speedMenu = !speedMenu; showOverlay() }, speed != 1f)
-                                    DropdownMenu(expanded = speedMenu, onDismissRequest = { speedMenu = false; showOverlay() }) {
-                                        listOf(0.5f, 1f, 1.5f, 2f).forEach { rate ->
-                                            DropdownMenuItem(
-                                                text = { Text(if (rate == 1f) "1.0x (Normal)" else "${rate}x", color = if (speed == rate) yellow else Color.White) },
-                                                onClick = {
-                                                    speed = rate
-                                                    engine.setPlaybackSpeed(rate)
-                                                    speedMenu = false
-                                                    showOverlay()
-                                                }
-                                            )
-                                        }
-                                    }
-                                }
-                            }
+
                         }
                         Row(
                             Modifier.align(Alignment.Center),
                             horizontalArrangement = Arrangement.spacedBy(if (fullscreen) 36.dp else 22.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (timeline.seekable) Control(Icons.Rounded.Replay10, "Rewind 10 seconds", { jump(-10) }, size = if (fullscreen) 54.dp else 44.dp)
                             val toggle = if (playback.readyToPlay) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
                             val label = if (playback.readyToPlay) "Pause" else "Play"
                             val togglePlayback = {
@@ -392,7 +287,6 @@ internal fun LiveScreen(
                                     CircularProgressIndicator(Modifier.size(30.dp), color = Color.Black, strokeWidth = 3.dp)
                                 }
                             } else Control(toggle, label, togglePlayback, selected = true, size = buttonSize, iconSize = if (fullscreen) 46.dp else 34.dp)
-                            if (timeline.seekable) Control(Icons.Rounded.Forward10, "Forward 10 seconds", { jump(10) }, size = if (fullscreen) 54.dp else 44.dp)
                         }
                         Row(
                             Modifier.align(Alignment.BottomCenter).fillMaxWidth()
@@ -400,17 +294,8 @@ internal fun LiveScreen(
                                 .padding(horizontal = if (fullscreen) 12.dp else 6.dp, vertical = 3.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (timeline.seekable) {
-                                LiveProgress(timeline, Modifier.weight(1f), { scrubbing = it; showOverlay() }) { position ->
-                                    if (engine.isCurrentMediaItemSeekable) engine.seekTo(position)
-                                }
-                            } else Spacer(Modifier.weight(1f))
-                            TextButton(
-                                onClick = { if (timeline.seekable) engine.seekToDefaultPosition(); showOverlay() },
-                                enabled = timeline.seekable && !timeline.atLiveEdge,
-                                colors = ButtonDefaults.textButtonColors(disabledContentColor = yellow)
-                            ) { Text(if (timeline.atLiveEdge) "● LIVE" else "Go live", maxLines = 1) }
-                            Control(Icons.Rounded.LiveTv, "Channels", { channelMenu = true; showOverlay() })
+                            Text("● LIVE", color = yellow, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.weight(1f))
                             Control(
                                 if (fullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
                                 if (fullscreen) "Exit fullscreen" else "Fullscreen", {
@@ -441,7 +326,7 @@ internal fun LiveScreen(
                         }
                     }
                 }
-                item { Text("More channels", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
+                item { Text("More channels", color = Color.White, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
                 items(categoryChannels.filterNot { it.id == channel.id }, key = Channel::id) { ChannelRow(it, onOpen) }
             }
         }
@@ -487,37 +372,33 @@ private fun PlayerBadge(label: String, modifier: Modifier) {
 }
 
 @Composable
-private fun LiveProgress(timeline: Timeline, modifier: Modifier, onScrub: (Boolean) -> Unit, onSeek: (Long) -> Unit) {
-    var progress by remember { mutableFloatStateOf(Float.NaN) }
-    val played = (timeline.position.toFloat() / timeline.duration).coerceIn(0f, 1f)
-    val buffered = (timeline.buffered.toFloat() / timeline.duration).coerceIn(0f, 1f)
-    val visibleProgress = if (progress.isNaN()) played else progress
-    Column(modifier.padding(horizontal = 4.dp)) {
-        Box(contentAlignment = Alignment.CenterStart) {
-            LinearProgressIndicator(progress = { buffered }, modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp).height(4.dp), color = Color.White.copy(alpha = 0.48f), trackColor = Color.White.copy(alpha = 0.25f))
-            Slider(
-                value = visibleProgress,
-                onValueChange = {
-                    if (progress.isNaN()) onScrub(true)
-                    progress = it
-                },
-                onValueChangeFinished = {
-                    if (!progress.isNaN()) onSeek((progress * timeline.duration).toLong())
-                    progress = Float.NaN
-                    onScrub(false)
-                },
-                modifier = Modifier.fillMaxWidth().height(32.dp),
-                colors = SliderDefaults.colors(inactiveTrackColor = Color.Transparent)
-            )
+@androidx.annotation.OptIn(UnstableApi::class)
+internal fun TvMiniPlayer(channel: Channel, playback: LivePlayback, onExpand: () -> Unit, onClose: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).height(66.dp).clickable(onClick = onExpand),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = panel, contentColor = Color.White),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = .15f))
+    ) {
+        Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.width(104.dp).fillMaxHeight().background(Color.Black).clickable(onClick = onExpand)) {
+                AndroidView(factory = { context ->
+                    (LayoutInflater.from(context).inflate(R.layout.live_player, null) as PlayerView).apply {
+                        player = playback.engine
+                        resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                    }
+                }, update = { if (it.player != playback.engine) it.player = playback.engine }, onRelease = { it.player = null }, modifier = Modifier.fillMaxSize())
+                Box(Modifier.matchParentSize().clickable(onClick = onExpand))
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                Text(channel.name, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(if (playback.error) "Stream unavailable" else channel.subtitle, color = muted, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            }
+            IconButton(onClick = { if (playback.error) playback.open(channel, true) else if (playback.readyToPlay) playback.engine.pause() else playback.engine.play() }, modifier = Modifier.size(44.dp)) {
+                if (playback.buffering) CircularProgressIndicator(Modifier.size(20.dp), color = yellow, strokeWidth = 2.dp)
+                else Icon(if (playback.error) Icons.Rounded.Refresh else if (playback.readyToPlay) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playback.error) "Retry" else if (playback.readyToPlay) "Pause" else "Play", tint = yellow)
+            }
+            IconButton(onClick = onClose, modifier = Modifier.size(44.dp)) { Icon(Icons.Rounded.Close, "Close Mini Player", tint = muted) }
         }
-        Text(
-            if (timeline.atLiveEdge && progress.isNaN()) "Live" else "−" + formatRemaining((timeline.livePosition - visibleProgress * timeline.duration).toLong().coerceAtLeast(0)),
-            style = MaterialTheme.typography.labelSmall, color = Color.White
-        )
     }
-}
-
-private fun formatRemaining(milliseconds: Long): String {
-    val seconds = milliseconds / 1_000
-    return String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60)
 }
